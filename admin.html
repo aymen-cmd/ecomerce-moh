@@ -297,9 +297,18 @@
         function addProduct() {
             const usedCats = [...new Set(all.map(i => i.category))];
             const cat = usedCats.length > 0 ? usedCats[0] : 'Design';
-            sb.from('portfolio').insert([{ title: 'Nouveau', category: cat, description: 'Description' }]).then(() => {
+            sb.from('portfolio').insert([{
+                title: 'Nouveau',
+                category: cat,
+                description: 'Description',
+                image_data: '',
+                id: 0
+            }]).then(() => {
                 loadPortfolio();
                 msg();
+            }).catch(err => {
+                console.error(err);
+                alert('Erreur: ' + err.message);
             });
         }
 
